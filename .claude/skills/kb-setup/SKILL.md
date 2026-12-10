@@ -21,8 +21,10 @@ Do not start again. Ask what to change. If it is the language: translate the fil
 3. **Apply:**
    - `_config.json`: fill in every field, with `folders` as agreed. Translate each folder `title` and every `labels` value into the chosen language. Set `setupDone` to `true`.
    - `_schema.md`: replace `<NAME>`, `<TOPIC>`, `<PURPOSE>` and `<LANGUAGE>`; update the folders, prefixes, types and areas (sections 2, 3 and 4).
+   - `_templates/page.md`: use a `type` and an ID prefix from the agreed folders.
+   - `README.md`: replace the template's text with a short one for this knowledge base, in its language: what it is about, what it is for, the folders, how to add material and how to ask. Keep one line linking to https://github.com/idaik-stuff/kb-template.
    - Create the agreed folders with a `.gitkeep`, and remove unused ones only if they are empty.
-   - Language other than English: translate the text of `_schema.md`, `_templates/page.md`, `CLAUDE.md` and `README.md`. Keep in English what schema section 5 lists, plus commands, skill names, file names and JSON keys. The skills stay in English.
+   - Language other than English: translate the text of `_schema.md`, `_templates/page.md` and `CLAUDE.md`. Keep in English what schema section 5 lists, plus commands, skill names, file names and JSON keys. The skills stay in English.
 4. **Check:** run `node _tools/kb.js .`; it must report no warnings.
 5. **Git:** if there is no `.git`, run `git init`. If there is a remote, check that it is the user's own private repository and not the public template; if it is not, or you cannot tell, warn them and offer to remove it before anything is pushed. Offer the first commit, and make it only with a yes.
 6. **Finish:** tell the user to drop files in `_inbox/` and type `/kb-ingest`.

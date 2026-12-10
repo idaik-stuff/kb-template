@@ -66,7 +66,7 @@ The text.
 
 ## 5. Language
 The text of the pages is written in <LANGUAGE>, whatever the language of the source.
-These always stay in English, because the tools read them: folder names, file names starting with `_`, frontmatter keys, `type` values, the `hub-` prefix, `**See:**` and the markers.
+These always stay in English, because the tools read them: files and folders starting with `_`, frontmatter keys, the `hub-` prefix, `**See:**` and the markers. Page folders and `type` values are as set in `_config.json`.
 
 ## 6. Adding material (`/kb-ingest`)
 1. Read everything in `_inbox/`.

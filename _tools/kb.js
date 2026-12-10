@@ -36,22 +36,42 @@ function walk(dir) {
   }
 }
 
-function parse(file, text) {
-  const name = path.posix.basename(file, '.md');
+function parseFields(text) {
   const fields = {};
   const fm = text.match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
   for (const line of fm ? fm[1].split('\n') : []) {
     const kv = line.match(/^([\w-]+):\s*(.*?)\s*$/);
     if (kv) fields[kv[1]] = kv[2].replace(/^(["'])(.*)\1$/, '$2');
   }
-  const body = (fm ? text.slice(fm[0].length) : text).replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
+  return { fields, rest: fm ? text.slice(fm[0].length) : text };
+}
+
+function parse(file, text) {
+  const name = path.posix.basename(file, '.md');
+  const { fields, rest } = parseFields(text);
+  const body = rest.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
   const heading = body.match(/^# \[([^\]]+)\] (.+)$/m);
   known.add(name.toLowerCase());
   const hub = (fields.hub || '').replace(/^\[\[|\]\]$/g, '');
   return { file, name, fields, body, heading, hub, id: fields.id, title: heading ? heading[2].trim() : fields.title || name };
 }
 
+// An archived page keeps its ID forever: a new page must not take it.
+const archived = new Map();
+function walkArchive(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) walkArchive(full);
+    else if (e.name.endsWith('.md')) {
+      const { id } = parseFields(readText(full)).fields;
+      if (id) archived.set(id, path.relative(root, full).replace(/\\/g, '/'));
+    }
+  }
+}
+
 walk(root);
+walkArchive(path.join(root, '_archive'));
 pages.sort((a, b) => natural(a.id || a.name, b.id || b.name));
 
 const hubs = new Map();
@@ -64,6 +84,7 @@ for (const p of pages) {
   else {
     if (seen.has(p.id)) warn(`id ${p.id} is also in ${seen.get(p.id)}`);
     seen.set(p.id, p.file);
+    if (archived.has(p.id)) warn(`id ${p.id} belongs to an archived page: ${archived.get(p.id)}`);
     if (!p.name.startsWith(`${p.id}-`)) warn('the file name does not start with the id');
     if (folder && !p.id.startsWith(`${folder.prefix}-`)) warn(`the id should start with ${folder.prefix}-`);
     if (!manifest.ids || !Object.hasOwn(manifest.ids, p.id)) warn(`id ${p.id} is not in _manifest.json`);
