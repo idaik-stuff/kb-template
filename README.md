@@ -4,15 +4,20 @@
 
 An empty template for any topic and any language, built for [Claude Code](https://claude.com/claude-code). Everything is plain Markdown, so you can read and edit it in [Obsidian](https://obsidian.md).
 
-Inspired by Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
+It combines two ideas: an **LLM wiki** to store knowledge, after [Andrej Karpathy](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), and **agentic search** to find it. No vector database, no embeddings.
 
 ## Why
 
 Notes pile up: documents, meeting notes, chats with an AI. When you need something, you search through all of it again.
 
-Asking an AI about those files has the same problem. With RAG (retrieval-augmented generation), it looks for loose fragments and starts from zero on every question.
+Asking an AI about those files has the same problem. Classic RAG (retrieval-augmented generation) picks the fragments most similar to your question and starts from zero every time.
 
-Karpathy's idea is to do that work once. The AI reads each source, files what matters into a wiki, and keeps the wiki up to date. Each new source makes it better.
+This template replaces both halves of that:
+
+- **LLM wiki, for writing.** The work of understanding is done once. The LLM (large language model) reads each source and files what matters into linked pages, so every new source makes the wiki better.
+- **Agentic search, for reading.** Claude looks for the answer the way a person would: it reads the index, opens the pages that fit, and keeps looking if it needs more. Then it tells you which pages it used.
+
+Each idea helps the other: a tidy wiki is easy to search, so a plain index is enough.
 
 ## How it works
 
@@ -42,7 +47,7 @@ You need [Git](https://git-scm.com), [Node.js](https://nodejs.org) and [Claude C
 ## Using it
 
 - **Add material:** drop it in `_inbox/` and type `/kb-ingest`.
-- **Ask:** use plain words. Claude answers from your pages, names the ones it used, and says when something is not covered.
+- **Ask:** use plain words. Claude searches your pages (agentic search), names the ones it used, and says when something is not covered.
 - **Edit:** change any page by hand, then run `node _tools/kb.js .` to refresh the index.
 
 ## What a page looks like
