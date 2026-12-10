@@ -1,0 +1,21 @@
+{
+  "setupDone": false,
+  "name": "<NAME>",
+  "topic": "<TOPIC>",
+  "purpose": "<PURPOSE>",
+  "language": "English",
+  "maxLinks": 5,
+  "folders": {
+    "concepts": { "title": "Concepts", "prefix": "C", "type": "concept" },
+    "cases": { "title": "Cases", "prefix": "K", "type": "case" },
+    "guides": { "title": "Guides", "prefix": "G", "type": "guide" },
+    "references": { "title": "References", "prefix": "R", "type": "reference" }
+  },
+  "labels": {
+    "generated": "Generated from the pages. Do not edit by hand.",
+    "index": "Index",
+    "warnings": "Warnings",
+    "none": "None",
+    "noHub": "No hub"
+  }
+}

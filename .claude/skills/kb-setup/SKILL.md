@@ -1,0 +1,28 @@
+---
+name: kb-setup
+description: Turn the empty knowledge base template into a real one, choosing its topic, purpose, language and folders. Use when the user runs /kb-setup, asks to create or start the knowledge base, or wants to change its language, or when setupDone is false in _config.json.
+---
+
+# /kb-setup
+
+Talk to the user in the language they write in.
+
+## If `setupDone` is already `true`
+Do not start again. Ask what to change. If it is the language: translate the files in step 3, list the existing pages, and ask whether to translate them too or only write new ones in the new language. Never translate pages without an explicit yes.
+
+## Steps
+1. **Ask** (skip what the user already said):
+   - **Topic and name:** what it is about.
+   - **Purpose:** study, work reference, writing, a project…
+   - **Language of the pages:** English by default, any other if they want. Always ask this one.
+2. **Propose the structure** and wait for a yes:
+   - The folders. Start from `concepts`, `cases`, `guides`, `references`; drop, add or rename for this topic. Keep it to 2 to 6, each with a unique capital prefix and a `type`.
+   - 3 to 6 area codes with their meaning, such as `NUT` nutrition.
+3. **Apply:**
+   - `_config.json`: fill in every field, with `folders` as agreed. Translate each folder `title` and every `labels` value into the chosen language. Set `setupDone` to `true`.
+   - `_schema.md`: replace `<NAME>`, `<TOPIC>`, `<PURPOSE>` and `<LANGUAGE>`; update the folders, prefixes, types and areas (sections 2, 3 and 4).
+   - Create the agreed folders with a `.gitkeep`, and remove unused ones only if they are empty.
+   - Language other than English: translate the text of `_schema.md`, `_templates/page.md`, `CLAUDE.md` and `README.md`. Keep in English what schema section 5 lists, plus commands, skill names, file names and JSON keys. The skills stay in English.
+4. **Check:** run `node _tools/kb.js .`; it must report no warnings.
+5. **Git:** if there is no `.git`, run `git init`. If there is a remote, check that it is the user's own private repository and not the public template; if it is not, or you cannot tell, warn them and offer to remove it before anything is pushed. Offer the first commit, and make it only with a yes.
+6. **Finish:** tell the user to drop files in `_inbox/` and type `/kb-ingest`.
