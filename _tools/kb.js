@@ -39,8 +39,12 @@ function walk(dir) {
 function parseFields(text) {
   const fields = {};
   const fm = text.match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
+  let key = '';
   for (const line of fm ? fm[1].split('\n') : []) {
+    const item = line.match(/^\s*-\s+(["']?)(.+?)\1\s*$/);
+    if (item && key) fields[key] = fields[key] ? `${fields[key]}, ${item[2]}` : item[2];
     const kv = line.match(/^([\w-]+):\s*(.*?)\s*$/);
+    if (kv) key = kv[1];
     if (kv) fields[kv[1]] = kv[2].replace(/^(["'])(.*)\1$/, '$2');
   }
   return { fields, rest: fm ? text.slice(fm[0].length) : text };
@@ -92,6 +96,7 @@ for (const p of pages) {
     else if (p.heading[1] !== p.id) warn('the heading and the id do not match');
   }
   if (folder && p.fields.type !== folder.type) warn(`type should be ${folder.type}`);
+  if (!/[^\s"',\[\]-]/.test(p.fields.sources || '')) warn('no sources');
   if (!p.hub) warn('no hub');
   else if (!/^hub-[\p{L}\p{N}-]+$/u.test(p.hub)) {
     warn(`hub name not valid: ${p.hub}`);

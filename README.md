@@ -28,6 +28,8 @@ Each idea helps the other: a tidy wiki is easy to search, so a plain index is en
                    goes                      + warnings
 ```
 
+This is **AI-maintained documentation, checked against its sources**. The AI that writes can make mistakes or invent things, so before you see a proposal a second, adversarial agent compares it with your original files. It looks for anything invented, changed, lost or credited to the wrong file. What the two agents cannot settle comes to you, with the original words next to it.
+
 For each piece of new material, Claude proposes one of four things:
 
 - **Add** it to a page that already exists.
@@ -60,7 +62,8 @@ id: C-WAT-01
 title: "Drip irrigation"
 type: concept
 hub: "[[hub-watering]]"
-source: "gardening-course.pdf"
+sources:
+  - "gardening-course.pdf"
 ---
 
 # [C-WAT-01] Drip irrigation
@@ -77,6 +80,7 @@ Water goes straight to the roots, a little at a time.
 - `_schema.md`: the rules Claude follows.
 - `_config.json`: topic, language and folders.
 - `_tools/kb.js`: builds the index and finds broken links, repeated IDs and misplaced pages. No dependencies.
+- `.claude/agents/kb-fact-checker.md`: the agent that checks every proposal against your files. Read-only.
 - `.claude/skills/`: the two commands, `/kb-setup` and `/kb-ingest`.
 
 ## What comes from Karpathy, and what is different
@@ -87,7 +91,8 @@ Water goes straight to the roots, a little at a time.
 
 - **You approve every change.** In the original, the AI owns the wiki. Here the text is yours.
 - **Permanent IDs.** Pages can be renamed without losing track of them.
-- **A script checks the structure**, so that part does not depend on the AI. It does not check whether the content is true.
+- **A second agent checks the facts** against your files. It checks that pages are faithful to the sources, not that the sources are right, and it can miss things.
+- **A script checks the structure**, so that part does not depend on the AI.
 - **Any language**, chosen at setup.
 
 This project is not affiliated with Andrej Karpathy.

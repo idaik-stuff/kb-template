@@ -3,7 +3,8 @@ id: C-AREA-00
 title: ""
 type: concept
 hub: "[[hub-area]]"
-source: ""
+sources:
+  - ""
 ---
 
 # [C-AREA-00] Title

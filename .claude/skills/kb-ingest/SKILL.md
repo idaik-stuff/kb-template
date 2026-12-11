@@ -15,10 +15,13 @@ Talk to the user in the language they write in. Write pages in the `language` of
    - **NEW `<ID>`**: nothing covers it. Next free number, checked in `_manifest.json`.
    - **DUPLICATE**: already there.
    - **CONFLICT**: contradicts a page. Show both; the user decides.
-4. **Propose in chat:** the exact text to add for each ADD TO, the full page for each NEW, and the pages that should link to it. With a lot of material, give the list of pages first and then go in batches. If the user asked to write directly, skip this step, but conflicts still go to them first.
-5. **Apply only what was approved.** Add without rewriting the text around it. Keep every technical detail of the source. Add new IDs to `_manifest.json` `ids` as `"<ID>": "<source>"`. Move each finished file to `_inbox/_done/YYYY-MM-DD/`; a half-finished one stays, and say so.
-6. **Check:** run `node _tools/kb.js .`; there must be no new warnings.
-7. **Close:** add a line to `_log.md` (`- YYYY-MM-DD · what changed`), report page by page, and offer the commit.
+4. **Draft, then have it checked.** Draft the exact text to add for each ADD TO and the full page for each NEW. List in `sources` every file a page takes facts from, adding to the list when a page grows. Save material given in chat as a file in `_inbox/` first, so it can be checked.
+   Before showing anything, launch the `kb-fact-checker` agent with the drafts, the paths of their source files, and a bare list of what was left out as DUPLICATE or CONFLICT. Do not give it your reasoning.
+   Fix what it proves and run it once more on the fixed text only. Keep what is still disputed for the user. If the agent cannot run, or reports NOT CHECKED, say so: never present that text as checked.
+5. **Propose in chat:** the checked drafts and the pages that should link to them. Say in one line what the checker found and what was fixed; show each disputed point with the source's words next to the text, for the user to decide. With a lot of material, give the list of pages first and then go in batches. If the user asked to write directly, skip this step but not the check: conflicts and disputed points still go to them first.
+6. **Apply only what was approved.** Add without rewriting the text around it. Keep every technical detail of the source. Add new IDs to `_manifest.json` `ids` as `"<ID>": "<source>"`. Move each finished file to `_inbox/_done/YYYY-MM-DD/`; a half-finished one stays, and say so.
+7. **Check the structure:** run `node _tools/kb.js .`; there must be no new warnings.
+8. **Close:** add a line to `_log.md` (`- YYYY-MM-DD · what changed`), report page by page, and offer the commit.
 
 ## Rules
 - Never delete a page: propose moving it to `_archive/`.

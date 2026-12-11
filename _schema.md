@@ -50,7 +50,8 @@ id: C-AREA-01
 title: "Page title"
 type: concept
 hub: "[[hub-area]]"
-source: "file it came from"
+sources:
+  - "file it came from"
 ---
 
 # [C-AREA-01] Page title
@@ -61,6 +62,7 @@ The text.
 ```
 - **`type`**: `concept`, `case`, `guide` or `reference`, according to the folder.
 - **`hub`**: the group the page belongs to. A new hub needs no file: it is generated.
+- **`sources`**: every file the page takes facts from, one per line.
 - **`See`**: at most 5 links, most important first. Leave the line out if there are none.
 - **Markers:** `[EST]` estimated, `[VERIFY]` to be checked, `[ADDED]` not in the sources.
 
@@ -71,7 +73,8 @@ These always stay in English, because the tools read them: files and folders sta
 ## 6. Adding material (`/kb-ingest`)
 1. Read everything in `_inbox/`.
 2. Classify each piece: **ADD TO** a page (preferred), **NEW** page, **DUPLICATE** or **CONFLICT**.
-3. Show the plan and wait for the user's OK.
-4. Write what was approved, record new IDs in `_manifest.json` and move the file to `_done/`.
-5. Run `node _tools/kb.js .` and fix new warnings.
-6. Add a line to `_log.md` and commit, with the user's OK.
+3. The `kb-fact-checker` agent compares the draft with the source files: nothing invented, changed or lost.
+4. Show the plan and wait for the user's OK.
+5. Write what was approved, record new IDs in `_manifest.json` and move the file to `_done/`.
+6. Run `node _tools/kb.js .` and fix new warnings.
+7. Add a line to `_log.md` and commit, with the user's OK.
