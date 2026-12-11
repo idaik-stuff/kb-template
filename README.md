@@ -28,7 +28,9 @@ Each idea helps the other: a tidy wiki is easy to search, so a plain index is en
                    goes                      + warnings
 ```
 
-This is **AI-maintained documentation, checked against its sources**. The AI that writes can make mistakes or invent things, so before you see a proposal a second, adversarial agent compares it with your original files. It looks for anything invented, changed, lost or credited to the wrong file. What the two agents cannot settle comes to you, with the original words next to it.
+This is **AI-maintained documentation that can be checked against its sources**. The AI that writes can make mistakes or invent things, so a second, adversarial agent can compare its work with your original files. It looks for anything invented, changed, lost or credited to the wrong file. What the two agents cannot settle comes to you, with the original words next to it.
+
+The check is optional. Setup asks whether to run it on every ingest, which is slower and costs more. For simple projects, leave it off and type `/kb-check` when you want it.
 
 For each piece of new material, Claude proposes one of four things:
 
@@ -43,13 +45,14 @@ You need [Git](https://git-scm.com), [Node.js](https://nodejs.org) and [Claude C
 
 1. Press **Use this template** on GitHub and create your repository. **Make it private:** it will hold your notes.
 2. Clone it and open the folder in Claude Code.
-3. Type `/kb-setup`. It asks for your topic, purpose and language, then proposes the folders.
+3. Type `/kb-setup`. It asks for your topic, purpose and language, and whether to check facts automatically, then proposes the folders.
 4. Put files in `_inbox/` and type `/kb-ingest`.
 
 ## Using it
 
 - **Add material:** drop it in `_inbox/` and type `/kb-ingest`.
 - **Ask:** use plain words. Claude searches your pages (agentic search), names the ones it used, and says when something is not covered.
+- **Check:** type `/kb-check` to compare pages with your original files.
 - **Edit:** change any page by hand, then run `node _tools/kb.js .` to refresh the index.
 
 ## What a page looks like
@@ -78,10 +81,10 @@ Water goes straight to the roots, a little at a time.
 - `concepts/`, `cases/`, `guides/`, `references/`: your pages. `/kb-setup` adapts these folders to your topic.
 - `_inbox/`: where new material goes.
 - `_schema.md`: the rules Claude follows.
-- `_config.json`: topic, language and folders.
+- `_config.json`: topic, language, folders and whether facts are checked automatically.
 - `_tools/kb.js`: builds the index and finds broken links, repeated IDs and misplaced pages. No dependencies.
-- `.claude/agents/kb-fact-checker.md`: the agent that checks every proposal against your files. Read-only.
-- `.claude/skills/`: the two commands, `/kb-setup` and `/kb-ingest`.
+- `.claude/agents/kb-fact-checker.md`: the agent that checks pages against your files. Read-only.
+- `.claude/skills/`: the three commands, `/kb-setup`, `/kb-ingest` and `/kb-check`.
 
 ## What comes from Karpathy, and what is different
 
@@ -91,7 +94,7 @@ Water goes straight to the roots, a little at a time.
 
 - **You approve every change.** In the original, the AI owns the wiki. Here the text is yours.
 - **Permanent IDs.** Pages can be renamed without losing track of them.
-- **A second agent checks the facts** against your files. It checks that pages are faithful to the sources, not that the sources are right, and it can miss things.
+- **A second agent can check the facts** against your files. It checks that pages are faithful to the sources, not that the sources are right, and it can miss things.
 - **A script checks the structure**, so that part does not depend on the AI.
 - **Any language**, chosen at setup.
 

@@ -1,6 +1,6 @@
 ---
 name: kb-fact-checker
-description: Adversarial reviewer for the knowledge base. Compares proposed page text with the original source files and reports anything invented, changed, omitted or wrongly attributed. Used by /kb-ingest before a proposal is shown to the user, and whenever the user asks to check pages against their sources. Read-only.
+description: Adversarial reviewer for the knowledge base. Compares proposed page text with the original source files and reports anything invented, changed, omitted or wrongly attributed. Used by /kb-ingest when automatic fact-checking is on, and by /kb-check. Read-only.
 tools: Read, Grep, Glob
 ---
 

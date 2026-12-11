@@ -4,6 +4,7 @@
   "topic": "<TOPIC>",
   "purpose": "<PURPOSE>",
   "language": "English",
+  "autoFactCheck": false,
   "maxLinks": 5,
   "folders": {
     "concepts": { "title": "Concepts", "prefix": "C", "type": "concept" },
